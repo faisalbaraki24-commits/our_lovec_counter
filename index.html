@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💕</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #18052e, #64136e, #d63384);
+    color: white;
+}
+
+.container {
+    position: relative;
+    width: 90%;
+    max-width: 650px;
+    padding: 45px 25px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    background: rgba(255,255,255,.09);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 50px #e8439360;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 38px;
+    color: #ffb6df;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px #ff69b4;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #ffe0f0;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.5s infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.counter {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.time-box {
+    padding: 18px 5px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #a83291, #e84393);
+    box-shadow: 0 0 15px #ff69b455;
+}
+
+.time-box span {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: white;
+}
+
+.time-box small {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #ffe0f0;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #ffe6f4;
+    font-style: italic;
+}
+
+.date {
+    margin-top: 25px;
+    color: #ffb6df;
+    font-size: 14px;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    color: #ff69b4;
+    animation: floatUp linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .9; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 450px) {
+    h1 { font-size: 29px; }
+    .time-box span { font-size: 23px; }
+    .time-box small { font-size: 9px; }
+    .message { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">💕</div>
+
+    <h1>Our Love Story</h1>
+    <div class="subtitle">EVERY SECOND MATTERS ♡</div>
+
+    <div class="counter">
+        <div class="time-box">
+            <span id="days">0</span>
+            <small>DAYS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="hours">00</span>
+            <small>HOURS</small>
+        </div>
+
+        <div class="time-box">
+            <span id="minutes">00</span>
+            <small>MINUTES</small>
+        </div>
+
+        <div class="time-box">
+            <span id="seconds">00</span>
+            <small>SECONDS</small>
+        </div>
+    </div>
+
+    <p class="message">
+        "If I could choose one place to be,
+        it would always be right next to you.
+
+        <br><br>
+
+        Every second with you is a beautiful
+        memory, every smile is a little piece
+        of heaven, and every heartbeat reminds
+        me how lucky I am to have you.
+
+        <br><br>
+
+        No matter how much time passes,
+        my heart will always find its way to you.
+
+        <br><br>
+
+        You are my favorite chapter,
+        my sweetest dream, and my forever love. 💕"
+    </p>
+
+    <div class="date">
+        Since October 8, 2026 · 14:20 ♡
+    </div>
+
+</div>
+
+<script>
+const startDate = new Date(2026, 9, 8, 14, 20, 0);
+
+function updateCounter() {
+    const now = new Date();
+    const difference = now - startDate;
+
+    if (difference < 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+    }
+
+    const totalSeconds = Math.floor(difference / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// Only pink double hearts 💕
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.textContent = "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 35) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
